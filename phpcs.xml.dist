@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="Devch Passkey Login">
+  <description>Minimal PHPCS configuration for plugin linting and WordPress coding standards.</description>
+
+  <arg name="basepath" value="."/>
+  <arg name="extensions" value="php"/>
+  <arg name="parallel" value="4"/>
+  <arg value="sp"/>
+  <ini name="error_reporting" value="E_ALL &amp; ~E_DEPRECATED &amp; ~E_USER_DEPRECATED"/>
+
+  <file>devch-passkey-login.php</file>
+  <file>includes</file>
+  <file>uninstall.php</file>
+
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+
+  <rule ref="WordPress"/>
+  <rule ref="Squiz.Commenting.ClassComment.Missing">
+    <severity>0</severity>
+  </rule>
+  <rule ref="Squiz.Commenting.FunctionComment.Missing">
+    <severity>0</severity>
+  </rule>
+  <rule ref="PHPCompatibilityWP">
+    <properties>
+      <property name="testVersion" value="7.4-"/>
+    </properties>
+  </rule>
+</ruleset>
